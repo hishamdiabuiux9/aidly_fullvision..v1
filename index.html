@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aidly — UX Document & Wireframe Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #7C6FE0;
+  --purple-light: #EEEDFE;
+  --purple-dark: #3C3489;
+  --teal: #1D9E75;
+  --teal-light: #E1F5EE;
+  --coral: #D85A30;
+  --coral-light: #FAECE7;
+  --gray-50: #F8F7F4;
+  --gray-100: #EDECEA;
+  --gray-200: #D4D3CF;
+  --gray-400: #9B9A96;
+  --gray-700: #4A4A47;
+  --gray-900: #1C1C1A;
+  --white: #FFFFFF;
+  --border: 1px solid #E5E4E0;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--gray-50);
+  color: var(--gray-900);
+  font-size: 14px;
+  line-height: 1.6;
+  direction: ltr;
+}
+
+/* ── App Shell ── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--white);
+  border-right: var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar-header {
+  padding: 20px 16px 16px;
+  border-bottom: var(--border);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--purple);
+  letter-spacing: -0.5px;
+}
+.logo-dot { color: var(--coral); }
+.logo-sub { font-size: 11px; color: var(--gray-400); font-weight: 400; margin-top: 2px; }
+
+.nav-section { padding: 12px 0; border-bottom: var(--border); }
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  padding: 0 16px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--gray-700);
+  border-radius: 0;
+  transition: background .15s, color .15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: var(--gray-50); color: var(--gray-900); }
+.nav-item.active { background: var(--purple-light); color: var(--purple-dark); font-weight: 500; }
+.nav-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.nav-dot.seeker { background: var(--purple); }
+.nav-dot.provider { background: var(--teal); }
+.nav-dot.shared { background: var(--gray-400); }
+.nav-dot.flow { background: var(--coral); }
+.nav-dot.info { background: var(--gray-200); border: 1px solid var(--gray-400); }
+
+/* ── Main Content ── */
+.main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+/* ── Top bar ── */
+.topbar {
+  background: var(--white);
+  border-bottom: var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-title { font-family: var(--font-display); font-size: 18px; color: var(--gray-900); }
+.topbar-meta { font-size: 12px; color: var(--gray-400); }
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 400;
+}
+.badge-purple { background: var(--purple-light); color: var(--purple-dark); }
+.badge-teal { background: var(--teal-light); color: #085041; }
+.badge-coral { background: var(--coral-light); color: #993C1D; }
+.badge-gray { background: var(--gray-100); color: var(--gray-700); }
+
+/* ── Page content ── */
+.page { padding: 24px 28px; display: none; }
+.page.active { display: block; }
+
+/* ── Section headings ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--gray-900);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: var(--border);
+}
+.section-desc {
+  font-size: 13px;
+  color: var(--gray-400);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* ── Sitemap / Flow cards ── */
+.card {
+  background: var(--white);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.card-title { font-size: 13px; font-weight: 500; color: var(--gray-900); margin-bottom: 4px; }
+.card-desc { font-size: 12px; color: var(--gray-400); line-height: 1.5; }
+.card-purpose {
+  font-size: 12px;
+  color: var(--purple-dark);
+  background: var(--purple-light);
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.card-purpose.teal { color: #085041; background: var(--teal-light); }
+.card-purpose.coral { color: #993C1D; background: var(--coral-light); }
+
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* ── Wireframe Phone ── */
+.wf-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 24px;
+}
+.phone-shell {
+  width: 320px;
+  min-height: 600px;
+  background: var(--white);
+  border-radius: 36px;
+  border: 2.5px solid var(--gray-700);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+.phone-notch {
+  width: 100px; height: 22px;
+  background: var(--gray-900);
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.phone-screen {
+  padding: 0;
+  min-height: 560px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Wireframe elements ── */
+.wf { /* wireframe element base */ }
+
+.wf-status-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 16px 4px;
+  font-size: 10px; color: var(--gray-700); font-weight: 500;
+  border-bottom: 1px solid var(--gray-100);
+}
+.wf-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.wf-nav-title { font-size: 15px; font-weight: 500; color: var(--gray-900); }
+.wf-back {
+  font-size: 11px; color: var(--purple); cursor: pointer;
+  background: none; border: none; padding: 2px 6px;
+}
+.wf-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--gray-200); border: 1px solid var(--gray-300);
+}
+.wf-btn {
+  display: block; width: calc(100% - 32px); margin: 8px 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  text-align: center;
+  cursor: pointer; border: none;
+  transition: opacity .15s;
+}
+.wf-btn-primary { background: var(--purple); color: var(--white); }
+.wf-btn-secondary { background: var(--gray-100); color: var(--gray-700); }
+.wf-btn-outline { background: transparent; color: var(--purple); border: 1.5px solid var(--purple); }
+.wf-btn-teal { background: var(--teal); color: var(--white); }
+.wf-btn-coral { background: var(--coral); color: var(--white); }
+.wf-btn:hover { opacity: .85; }
+
+.wf-input {
+  display: block; width: calc(100% - 32px); margin: 6px 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gray-200);
+  font-size: 12px; color: var(--gray-400);
+  background: var(--gray-50);
+}
+.wf-label { display: block; font-size: 11px; color: var(--gray-400); padding: 0 16px; margin-top: 10px; margin-bottom: 2px; }
+.wf-divider { height: 1px; background: var(--gray-100); margin: 10px 0; }
+.wf-section-pad { padding: 10px 16px 4px; }
+.wf-section-title { font-size: 11px; font-weight: 500; color: var(--gray-400); letter-spacing: .04em; text-transform: uppercase; }
+
+.wf-card {
+  margin: 6px 16px;
+  padding: 12px;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.wf-card:hover { border-color: var(--purple); }
+.wf-card-title { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+.wf-card-sub { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+.wf-card-row { display: flex; align-items: center; justify-content: space-between; }
+.wf-stars { font-size: 11px; color: #F5A623; }
+.wf-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; }
+
+.wf-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 16px; }
+.wf-cat-box {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer;
+  transition: background .15s; font-size: 11px; color: var(--gray-700);
+}
+.wf-cat-box:hover { background: var(--purple-light); border-color: var(--purple); }
+.wf-cat-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+
+.wf-map-placeholder {
+  height: 160px; background: var(--gray-100); margin: 6px 16px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--gray-400); border: 1px dashed var(--gray-300);
+  position: relative;
+}
+.wf-map-pin {
+  width: 20px; height: 20px; background: var(--purple); border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg); position: absolute; top: 50%; left: 50%;
+  margin-top: -10px; margin-left: -10px;
+}
+
+.wf-bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-top: 1px solid var(--gray-100);
+  display: flex; justify-content: space-around; padding: 8px 0 4px;
+}
+.wf-bnav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 9px; color: var(--gray-400); cursor: pointer;
+  padding: 4px 8px; border-radius: 6px; transition: color .15s;
+  background: none; border: none;
+}
+.wf-bnav-item.active { color: var(--purple); }
+.wf-bnav-icon {
+  width: 18px; height: 18px; border-radius: 4px;
+  background: var(--gray-200);
+}
+.wf-bnav-icon.active-icon { background: var(--purple-light); }
+
+.wf-hero {
+  height: 140px; background: var(--purple-light);
+  margin: 0; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 16px;
+}
+.wf-hero-text { font-family: var(--font-display); font-size: 18px; color: var(--purple-dark); }
+.wf-hero-sub { font-size: 11px; color: var(--purple); margin-top: 2px; }
+
+.wf-provider-row {
+  display: flex; align-items: center; gap: 10px;
+  margin: 6px 16px; padding: 10px 12px;
+  background: var(--white); border: 1px solid var(--gray-100);
+  border-radius: 10px; cursor: pointer;
+}
+.wf-provider-avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--gray-200); flex-shrink: 0;
+}
+.wf-provider-info { flex: 1; }
+.wf-provider-name { font-size: 13px; font-weight: 500; }
+.wf-provider-meta { font-size: 11px; color: var(--gray-400); }
+.wf-price { font-size: 13px; font-weight: 500; color: var(--teal); }
+
+.wf-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 16px; }
+.wf-stat-box {
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: 10px; padding: 12px;
+}
+.wf-stat-val { font-size: 20px; font-weight: 500; color: var(--gray-900); }
+.wf-stat-label { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+
+.wf-toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+}
+.wf-toggle {
+  width: 42px; height: 24px; border-radius: 12px; background: var(--gray-200);
+  position: relative; cursor: pointer; transition: background .2s;
+}
+.wf-toggle.on { background: var(--teal); }
+.wf-toggle::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%; background: white;
+  transition: transform .2s;
+}
+.wf-toggle.on::after { transform: translateX(18px); }
+
+.wf-chat-bubble {
+  margin: 4px 16px; padding: 8px 12px; border-radius: 12px; max-width: 75%; font-size: 12px;
+}
+.wf-bubble-out { background: var(--purple); color: white; margin-left: auto; border-radius: 12px 2px 12px 12px; }
+.wf-bubble-in { background: var(--gray-100); color: var(--gray-900); border-radius: 2px 12px 12px 12px; }
+
+.wf-sos-btn {
+  display: block; width: calc(100% - 32px); margin: 8px 16px;
+  padding: 14px; border-radius: 10px; background: #E24B4A; color: white;
+  font-size: 14px; font-weight: 500; text-align: center; border: none; cursor: pointer;
+}
+
+.wf-progress-bar {
+  height: 4px; background: var(--gray-100); margin: 6px 16px; border-radius: 2px;
+}
+.wf-progress-fill {
+  height: 100%; background: var(--purple); border-radius: 2px;
+}
+
+.wf-rating-stars { display: flex; gap: 6px; padding: 8px 16px; font-size: 24px; }
+
+.wf-wallet-box {
+  margin: 8px 16px; padding: 16px;
+  background: var(--purple); border-radius: 12px; color: white;
+}
+.wf-wallet-amount { font-size: 28px; font-weight: 500; }
+.wf-wallet-label { font-size: 11px; opacity: .75; margin-top: 2px; }
+
+.wf-chip-row { display: flex; gap: 6px; padding: 4px 16px; flex-wrap: wrap; }
+.wf-chip {
+  font-size: 11px; padding: 4px 10px; border-radius: 20px;
+  border: 1px solid var(--gray-200); color: var(--gray-700); cursor: pointer;
+}
+.wf-chip.active { background: var(--purple-light); border-color: var(--purple); color: var(--purple-dark); }
+
+/* ── Flow diagram ── */
+.flow-diagram { padding: 8px 0; }
+.flow-step {
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0;
+  position: relative;
+}
+.flow-step::before {
+  content: ''; position: absolute; left: 14px; top: 32px;
+  width: 1px; height: calc(100% - 8px);
+  background: var(--gray-200); z-index: 0;
+}
+.flow-step:last-child::before { display: none; }
+.flow-step-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500; flex-shrink: 0; z-index: 1;
+}
+.flow-step-num.purple { background: var(--purple); color: white; }
+.flow-step-num.teal { background: var(--teal); color: white; }
+.flow-step-num.coral { background: var(--coral); color: white; }
+.flow-step-num.gray { background: var(--gray-200); color: var(--gray-700); }
+.flow-step-body { flex: 1; padding-bottom: 20px; }
+.flow-step-title { font-size: 13px; font-weight: 500; color: var(--gray-900); }
+.flow-step-purpose {
+  font-size: 12px; color: var(--gray-400); margin-top: 3px; line-height: 1.5;
+}
+.flow-step-link {
+  font-size: 11px; color: var(--purple); margin-top: 4px; cursor: pointer;
+  background: none; border: none; padding: 0; text-decoration: underline;
+}
+.flow-decision {
+  background: #FAEEDA; color: #633806; border: 1px solid #EF9F27;
+  border-radius: 6px; padding: 6px 10px; font-size: 11px; margin-top: 6px;
+  display: inline-block;
+}
+
+/* ── Prototype nav ── */
+.proto-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--gray-900); padding: 10px 16px; border-radius: 0 0 20px 20px;
+}
+.proto-back, .proto-next {
+  font-size: 12px; color: rgba(255,255,255,.6); cursor: pointer;
+  background: rgba(255,255,255,.1); border: none; padding: 6px 12px;
+  border-radius: 6px; transition: background .15s;
+}
+.proto-back:hover, .proto-next:hover { background: rgba(255,255,255,.2); color: white; }
+.proto-screen-name { font-size: 11px; color: rgba(255,255,255,.5); }
+
+/* ── Overview ── */
+.overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.ov-card {
+  background: var(--white); border: var(--border); border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+.ov-num { font-family: var(--font-display); font-size: 32px; color: var(--purple); }
+.ov-label { font-size: 12px; color: var(--gray-400); margin-top: 2px; }
+
+/* ── Scroll content ── */
+.scroll-content { padding-bottom: 140px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">Aidly<span class="logo-dot">.</span></div>
+    <div class="logo-sub">UX Document & Wireframe Prototype</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Overview</div>
+    <button class="nav-item active" onclick="showPage('overview')">
+      <span class="nav-dot info"></span> Project overview
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">User Flows</div>
+    <button class="nav-item" onclick="showPage('flow-onboard')">
+      <span class="nav-dot flow"></span> Onboarding flow
+    </button>
+    <button class="nav-item" onclick="showPage('flow-seeker')">
+      <span class="nav-dot seeker"></span> Seeker — book service
+    </button>
+    <button class="nav-item" onclick="showPage('flow-provider')">
+      <span class="nav-dot provider"></span> Provider — deliver job
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Sitemap</div>
+    <button class="nav-item" onclick="showPage('sitemap-seeker')">
+      <span class="nav-dot seeker"></span> Seeker screens (18)
+    </button>
+    <button class="nav-item" onclick="showPage('sitemap-provider')">
+      <span class="nav-dot provider"></span> Provider screens (16)
+    </button>
+    <button class="nav-item" onclick="showPage('sitemap-shared')">
+      <span class="nav-dot shared"></span> Shared screens (8)
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Wireframes — Seeker</div>
+    <button class="nav-item" onclick="showPage('wf-splash'); setProtoFlow('seeker', 0)">
+      <span class="nav-dot seeker"></span> Splash & onboarding
+    </button>
+    <button class="nav-item" onclick="showPage('wf-home'); setProtoFlow('seeker', 2)">
+      <span class="nav-dot seeker"></span> Home
+    </button>
+    <button class="nav-item" onclick="showPage('wf-search'); setProtoFlow('seeker', 3)">
+      <span class="nav-dot seeker"></span> Search & results
+    </button>
+    <button class="nav-item" onclick="showPage('wf-profile'); setProtoFlow('seeker', 4)">
+      <span class="nav-dot seeker"></span> Provider profile
+    </button>
+    <button class="nav-item" onclick="showPage('wf-book'); setProtoFlow('seeker', 5)">
+      <span class="nav-dot seeker"></span> Book & payment
+    </button>
+    <button class="nav-item" onclick="showPage('wf-track'); setProtoFlow('seeker', 8)">
+      <span class="nav-dot seeker"></span> Live tracking
+    </button>
+    <button class="nav-item" onclick="showPage('wf-done'); setProtoFlow('seeker', 10)">
+      <span class="nav-dot seeker"></span> Done & review
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Wireframes — Provider</div>
+    <button class="nav-item" onclick="showPage('wf-pdash'); setProtoFlow('provider', 0)">
+      <span class="nav-dot provider"></span> Dashboard
+    </button>
+    <button class="nav-item" onclick="showPage('wf-porder'); setProtoFlow('provider', 2)">
+      <span class="nav-dot provider"></span> Order alert & detail
+    </button>
+    <button class="nav-item" onclick="showPage('wf-pnav'); setProtoFlow('provider', 4)">
+      <span class="nav-dot provider"></span> Navigate & deliver
+    </button>
+    <button class="nav-item" onclick="showPage('wf-pearnings'); setProtoFlow('provider', 6)">
+      <span class="nav-dot provider"></span> Earnings & wallet
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Wireframes — Shared</div>
+    <button class="nav-item" onclick="showPage('wf-chat')">
+      <span class="nav-dot shared"></span> Chat
+    </button>
+    <button class="nav-item" onclick="showPage('wf-sos')">
+      <span class="nav-dot shared"></span> SOS screen
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══ OVERVIEW ══ -->
+<div id="overview" class="page active">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Aidly — Project overview</div>
+      <div class="topbar-meta">UX Document · Wireframe Prototype</div>
+    </div>
+    <span class="badge badge-purple">v1.0 MVP</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="overview-grid">
+    <div class="ov-card"><div class="ov-num">42</div><div class="ov-label">Total screens</div></div>
+    <div class="ov-card"><div class="ov-num">3</div><div class="ov-label">User flows</div></div>
+    <div class="ov-card"><div class="ov-num">2</div><div class="ov-label">User roles</div></div>
+  </div>
+
+  <div class="section-title">App concept</div>
+  <div class="card">
+    <div class="card-title">What is Aidly?</div>
+    <div class="card-desc">A two-sided marketplace connecting people who need help with daily home tasks (Seekers) with people nearby who have the time and skills to help and earn money (Providers). Think of it as an Uber for everyday home services — cleaning, cooking, errands, elder care, childcare, and more.</div>
+    <div class="card-purpose">Core value: "Relax, we've got you" — reduce daily stress and chaos for busy families, professionals, and the elderly.</div>
+  </div>
+
+  <div class="section-title">Two-role model</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px">
+    <div class="card" style="border-left:3px solid var(--purple)">
+      <div class="card-title">Seeker</div>
+      <div class="card-desc">Needs help. Posts a request, browses providers, books, pays, and rates. Main personas: Dr. Sarah (busy doctor), Rose (medical student), Shosho (elderly widow).</div>
+      <div class="card-purpose">Goal: reduce overwhelm and save time.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--teal)">
+      <div class="card-title">Provider</div>
+      <div class="card-desc">Has time and skills. Receives orders, navigates to the location, delivers the service, and earns money. Main personas: housewives, students, retirees with practical skills.</div>
+      <div class="card-purpose teal">Goal: earn flexible income from daily skills.</div>
+    </div>
+  </div>
+
+  <div class="section-title">How to use this document</div>
+  <div class="card">
+    <div class="card-desc">Use the left sidebar to navigate. Start with <strong>User Flows</strong> to understand the full journey for each role, then use the <strong>Sitemap</strong> pages to see the full screen list with purpose descriptions, then open the <strong>Wireframe</strong> sections to interact with the prototype — click buttons in the wireframes to navigate between screens just like a real prototype.</div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ FLOW: ONBOARDING ══ -->
+<div id="flow-onboard" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Onboarding flow</div><div class="topbar-meta">New user — first open to home screen</div></div>
+    <span class="badge badge-coral">Both roles</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="section-desc">This flow covers the first time a new user opens Aidly. Every step is designed to reduce friction — phone number login (no password to remember), clear role selection, and minimum required information before reaching the home screen.</div>
+
+  <div class="flow-diagram">
+    <div class="flow-step">
+      <div class="flow-step-num coral">1</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">Splash screen</div>
+        <div class="flow-step-purpose">First brand impression. Shows the Aidly logo, tagline "Relax, we've got you", and a calm illustration. Auto-advances after 2 seconds. <strong>Purpose:</strong> build emotional trust before any action is required.</div>
+        <button class="flow-step-link" onclick="showPage('wf-splash')">→ View wireframe</button>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num coral">2</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">Sign up / Login screen</div>
+        <div class="flow-step-purpose">User enters mobile number. Phone-first to match Egyptian market (not email). Social login (Google, Facebook, Apple) as secondary option. <strong>Purpose:</strong> fast, low-barrier entry.</div>
+        <button class="flow-step-link" onclick="showPage('wf-splash')">→ View wireframe</button>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num coral">3</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">OTP verification</div>
+        <div class="flow-step-purpose">6-digit SMS code. Resend option after 60 seconds. <strong>Purpose:</strong> verify real phone number, prevent fake accounts, no password friction.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num coral">4</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">Role selection</div>
+        <div class="flow-step-purpose">User chooses: "I need help (Seeker)" or "I want to help & earn (Provider)". Note can switch roles later from profile. <strong>Purpose:</strong> fork the onboarding path — Seekers go faster, Providers need ID verification.</div>
+        <div class="flow-decision">Decision point: Seeker → location access → Home. Provider → ID verify → add services → Dashboard.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num purple">5A</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">[Seeker path] Location access</div>
+        <div class="flow-step-purpose">Request location permission to show nearby providers. Only one permission asked here. <strong>Purpose:</strong> core feature requires location — without it the app cannot show relevant results.</div>
+        <button class="flow-step-link" onclick="showPage('wf-home')">→ View Home wireframe</button>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num teal">5B</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">[Provider path] ID verification</div>
+        <div class="flow-step-purpose">Upload national ID photo (front + back). This builds trust with Seekers. Verification happens in background. <strong>Purpose:</strong> safety layer — only real, identifiable people can offer services.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num teal">6B</div>
+      <div class="flow-step-body">
+        <div class="flow-step-title">[Provider path] Add services & prices</div>
+        <div class="flow-step-purpose">Provider selects service categories they offer and sets a price per hour/visit. Minimum 1 service required to go live. <strong>Purpose:</strong> build the Provider's profile so Seekers can find and book them.</div>
+        <button class="flow-step-link" onclick="showPage('wf-pdash')">→ View Provider Dashboard wireframe</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ FLOW: SEEKER ══ -->
+<div id="flow-seeker" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Seeker flow — book a service</div><div class="topbar-meta">From home screen to completed service</div></div>
+    <span class="badge badge-purple">Seeker role</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="section-desc">The primary Seeker journey: browsing categories → finding a Provider → booking → paying → live tracking → receiving service → rating. Designed to minimize clicks and decision fatigue for overwhelmed users (like Dr. Sarah).</div>
+  <div class="flow-diagram">
+    <div class="flow-step"><div class="flow-step-num purple">1</div><div class="flow-step-body">
+      <div class="flow-step-title">Home screen</div>
+      <div class="flow-step-purpose">Seeker sees service category grid (Cleaning, Cooking, Errands, Care...), quick-book shortcuts for recent providers, and personalized suggestions. <strong>Purpose:</strong> reduce cognitive load — present choices not a search box. Most used categories front and center.</div>
+      <button class="flow-step-link" onclick="showPage('wf-home')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">2</div><div class="flow-step-body">
+      <div class="flow-step-title">Browse / Search with filters</div>
+      <div class="flow-step-purpose">Tap category or search by name. Filters: distance, price range, rating, availability today. Smart sort by "Best Match" by default. <strong>Purpose:</strong> narrow 100s of providers to a manageable shortlist fast.</div>
+      <button class="flow-step-link" onclick="showPage('wf-search')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">3</div><div class="flow-step-body">
+      <div class="flow-step-title">Search results list</div>
+      <div class="flow-step-purpose">Each Provider card shows: avatar, name, rating (stars), distance, price, availability badge. Sorted by best match. <strong>Purpose:</strong> give Seeker enough info to choose without opening each profile — reduce decision fatigue.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">4</div><div class="flow-step-body">
+      <div class="flow-step-title">Provider profile</div>
+      <div class="flow-step-purpose">Full profile: photo, bio, services offered, Trust Badge level, recent reviews. "Book now" CTA always visible. <strong>Purpose:</strong> build trust before committing — especially important for in-home services.</div>
+      <button class="flow-step-link" onclick="showPage('wf-profile')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">5</div><div class="flow-step-body">
+      <div class="flow-step-title">Book service</div>
+      <div class="flow-step-purpose">Select date, time, duration. Add notes for the Provider (e.g. "bring cleaning supplies"). Confirm address. <strong>Purpose:</strong> collect all info needed so Provider arrives prepared — reduces back-and-forth messages.</div>
+      <button class="flow-step-link" onclick="showPage('wf-book')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">6</div><div class="flow-step-body">
+      <div class="flow-step-title">Order summary + payment</div>
+      <div class="flow-step-purpose">Review booking details, total price. Pay via card, wallet, or cash on delivery. Safe Pay holds payment until service is confirmed complete. <strong>Purpose:</strong> one last review before committing — reduces cancellations and disputes.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">7</div><div class="flow-step-body">
+      <div class="flow-step-title">Booking confirmed</div>
+      <div class="flow-step-purpose">Confirmation screen with ETA, Provider name and photo, and a chat button. Push notification also sent. <strong>Purpose:</strong> immediate reassurance that the request was received and someone is coming.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">8</div><div class="flow-step-body">
+      <div class="flow-step-title">Live tracking</div>
+      <div class="flow-step-purpose">Map showing Provider's real-time location moving toward the Seeker's address. ETA countdown. SOS button always visible. <strong>Purpose:</strong> reduce anxiety — "where is my provider?" — and provide safety monitoring.</div>
+      <button class="flow-step-link" onclick="showPage('wf-track')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">9</div><div class="flow-step-body">
+      <div class="flow-step-title">Service active screen</div>
+      <div class="flow-step-purpose">Provider has arrived. Timer shows elapsed time. Chat button active. SOS always visible. <strong>Purpose:</strong> Seeker stays informed and can communicate during the service without phone calls.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num purple">10</div><div class="flow-step-body">
+      <div class="flow-step-title">Service done + rate & review</div>
+      <div class="flow-step-purpose">Confirmation that service is complete. Seeker rates Provider (1-5 stars) and leaves optional comment. Payment released from escrow to Provider. <strong>Purpose:</strong> close the loop, build trust data, and release payment safely.</div>
+      <button class="flow-step-link" onclick="showPage('wf-done')">→ View wireframe</button>
+    </div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ FLOW: PROVIDER ══ -->
+<div id="flow-provider" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Provider flow — accept & deliver</div><div class="topbar-meta">From going online to completing a job and earning</div></div>
+    <span class="badge badge-teal">Provider role</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="section-desc">The Provider journey focuses on ease of earning: go online, get notified of nearby jobs, navigate, complete, and get paid. Designed for people with no tech background — simple, action-oriented, clear income feedback.</div>
+  <div class="flow-diagram">
+    <div class="flow-step"><div class="flow-step-num teal">1</div><div class="flow-step-body">
+      <div class="flow-step-title">Dashboard</div>
+      <div class="flow-step-purpose">Overview of today's earnings, active orders, overall rating, and "Go Online" toggle. <strong>Purpose:</strong> give Providers a motivating snapshot of their earnings progress and current status at a glance.</div>
+      <button class="flow-step-link" onclick="showPage('wf-pdash')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">2</div><div class="flow-step-body">
+      <div class="flow-step-title">Go online toggle</div>
+      <div class="flow-step-purpose">Single toggle: Available / Busy / Offline. When online, the system can send them new order alerts. <strong>Purpose:</strong> Provider controls their own schedule — critical for work-life balance and adoption.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">3</div><div class="flow-step-body">
+      <div class="flow-step-title">New order alert</div>
+      <div class="flow-step-purpose">Push notification + in-app alert showing: service type, Seeker distance, offered price, and 60-second timer to accept or decline. <strong>Purpose:</strong> quick decision with just enough info — Provider should accept/decline in under 10 seconds.</div>
+      <button class="flow-step-link" onclick="showPage('wf-porder')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">4</div><div class="flow-step-body">
+      <div class="flow-step-title">Order detail</div>
+      <div class="flow-step-purpose">Full details: Seeker name and photo, address, service description, notes, price, time. Chat button to ask questions before arriving. <strong>Purpose:</strong> Provider arrives fully prepared — reduces "I didn't know I needed to bring X" problems.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">5</div><div class="flow-step-body">
+      <div class="flow-step-title">Navigate to job</div>
+      <div class="flow-step-purpose">In-app map with turn-by-turn navigation to Seeker's address. One-tap to open in Google Maps. <strong>Purpose:</strong> remove the need for copy-pasting addresses — keep Provider focused on the job.</div>
+      <button class="flow-step-link" onclick="showPage('wf-pnav')">→ View wireframe</button>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">6</div><div class="flow-step-body">
+      <div class="flow-step-title">Confirm arrival + start job</div>
+      <div class="flow-step-purpose">Provider taps "I've arrived" button — this notifies the Seeker. Then taps "Start job" to begin the timer. <strong>Purpose:</strong> both parties are in sync on when the service started — prevents timing disputes.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">7</div><div class="flow-step-body">
+      <div class="flow-step-title">Complete job</div>
+      <div class="flow-step-purpose">Provider taps "Done". Optional: upload a photo as proof of completion (e.g. clean room). Seeker is notified. Payment is triggered. <strong>Purpose:</strong> provide evidence of service delivery — builds trust and reduces disputes.</div>
+    </div></div>
+    <div class="flow-step"><div class="flow-step-num teal">8</div><div class="flow-step-body">
+      <div class="flow-step-title">Earnings updated</div>
+      <div class="flow-step-purpose">Provider sees the job fee added to their wallet immediately. Daily and weekly totals update. <strong>Purpose:</strong> immediate positive reinforcement — seeing money land in the wallet builds habit and motivation to take more jobs.</div>
+      <button class="flow-step-link" onclick="showPage('wf-pearnings')">→ View wireframe</button>
+    </div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SITEMAP: SEEKER ══ -->
+<div id="sitemap-seeker" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Seeker screens — sitemap</div><div class="topbar-meta">18 screens · Purpose & navigation notes</div></div>
+    <span class="badge badge-purple">Seeker role</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="screen-grid">
+    <div class="card"><div class="card-title">S-01 · Home</div><div class="card-purpose">Main landing screen. Category grid, quick-book for recent providers, featured deals. Entry point to all Seeker actions.</div></div>
+    <div class="card"><div class="card-title">S-02 · Search</div><div class="card-purpose">Search bar with category chips and filter drawer. Where intent begins — fast path to results.</div></div>
+    <div class="card"><div class="card-title">S-03 · Search results</div><div class="card-purpose">Provider cards with rating, distance, price, availability. Sorted by best match. Supports compare decisions.</div></div>
+    <div class="card"><div class="card-title">S-04 · Provider profile</div><div class="card-purpose">Full trust-building page: photo, bio, Trust Badge, reviews. Contains the primary "Book now" CTA.</div></div>
+    <div class="card"><div class="card-title">S-05 · Book service</div><div class="card-purpose">Date/time picker, duration, address confirmation, notes to provider. Collects all booking parameters.</div></div>
+    <div class="card"><div class="card-title">S-06 · Order summary</div><div class="card-purpose">Final review before payment. Shows all details + total price. Reduces post-booking regret.</div></div>
+    <div class="card"><div class="card-title">S-07 · Payment</div><div class="card-purpose">Card, wallet, or cash options. Safe Pay escrow explained briefly. Converts intent to committed booking.</div></div>
+    <div class="card"><div class="card-title">S-08 · Booking confirmed</div><div class="card-purpose">Success state. Provider name + ETA + chat shortcut. Provides immediate reassurance.</div></div>
+    <div class="card"><div class="card-title">S-09 · Live tracking</div><div class="card-purpose">Real-time map of provider location. ETA countdown. SOS always accessible. Reduces anxiety.</div></div>
+    <div class="card"><div class="card-title">S-10 · Service active</div><div class="card-purpose">Provider has arrived. Timer running. Chat active. SOS visible. Keeps Seeker informed during service.</div></div>
+    <div class="card"><div class="card-title">S-11 · Service done</div><div class="card-purpose">Completion confirmation. Triggers payment release and review prompt. Closes the transaction loop.</div></div>
+    <div class="card"><div class="card-title">S-12 · Rate & review</div><div class="card-purpose">1–5 stars + comment. Builds the Trust Score system that the whole platform relies on.</div></div>
+    <div class="card"><div class="card-title">S-13 · My bookings</div><div class="card-purpose">Active + upcoming + history tabs. Allows rebooking with one tap. Central activity log.</div></div>
+    <div class="card"><div class="card-title">S-14 · Booking detail</div><div class="card-purpose">Full detail view of any past or current booking. Includes receipt and provider contact.</div></div>
+    <div class="card"><div class="card-title">S-15 · Wallet</div><div class="card-purpose">Balance, cashback, saved payment methods. Central financial hub for Seeker.</div></div>
+    <div class="card"><div class="card-title">S-16 · Saved providers</div><div class="card-purpose">Favourites list. Quick rebook trusted providers. Encourages retention and loyalty.</div></div>
+    <div class="card"><div class="card-title">S-17 · Recurring setup</div><div class="card-purpose">Set weekly/monthly recurring bookings. High-value feature for busy users like Dr. Sarah.</div></div>
+    <div class="card"><div class="card-title">S-18 · Companion mode</div><div class="card-purpose">Simplified UI: larger fonts, fewer options, simplified language. Designed for elderly users like Shosho.</div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SITEMAP: PROVIDER ══ -->
+<div id="sitemap-provider" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Provider screens — sitemap</div><div class="topbar-meta">16 screens · Purpose & navigation notes</div></div>
+    <span class="badge badge-teal">Provider role</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="screen-grid">
+    <div class="card"><div class="card-title">P-01 · Dashboard</div><div class="card-purpose teal">Earnings overview, active orders, rating, and Go Online toggle. Provider's home base — motivational snapshot.</div></div>
+    <div class="card"><div class="card-title">P-02 · New order alert</div><div class="card-purpose teal">Push notification + in-app modal with service, distance, price, 60s timer. Fast accept/decline UX.</div></div>
+    <div class="card"><div class="card-title">P-03 · Order detail</div><div class="card-purpose teal">Full job info: Seeker, address, service, notes, price. Pre-arrival preparation screen.</div></div>
+    <div class="card"><div class="card-title">P-04 · Navigate to job</div><div class="card-purpose teal">Map + directions to Seeker address. One-tap to external navigation. Removes friction in getting there.</div></div>
+    <div class="card"><div class="card-title">P-05 · Job started</div><div class="card-purpose teal">Arrival confirmation + timer + chat. Seeker is notified. Marks official start of billable time.</div></div>
+    <div class="card"><div class="card-title">P-06 · Complete job</div><div class="card-purpose teal">Done button + optional photo proof. Triggers payment release. Legally and financially closes the job.</div></div>
+    <div class="card"><div class="card-title">P-07 · Earnings</div><div class="card-purpose teal">Daily/weekly/monthly earnings chart. Per-job breakdown. Primary motivation and financial tracking.</div></div>
+    <div class="card"><div class="card-title">P-08 · Withdraw</div><div class="card-purpose teal">Withdraw to InstaPay / bank. Sets withdrawal schedule. Converts platform credits to real money.</div></div>
+    <div class="card"><div class="card-title">P-09 · My services</div><div class="card-purpose teal">Services offered + per-service pricing. Provider's public "menu". Editable anytime.</div></div>
+    <div class="card"><div class="card-title">P-10 · Availability</div><div class="card-purpose teal">Weekly calendar to set available hours. Controls when orders can arrive. Work-life balance tool.</div></div>
+    <div class="card"><div class="card-title">P-11 · Order history</div><div class="card-purpose teal">All completed jobs with earnings and Seeker ratings. Track record and income history.</div></div>
+    <div class="card"><div class="card-title">P-12 · Trust badge</div><div class="card-purpose teal">Current badge level, what's needed for the next level. ID verify status. Drives Provider quality improvement.</div></div>
+    <div class="card"><div class="card-title">P-13 · My reviews</div><div class="card-purpose teal">Reviews left by Seekers. Helps Provider understand strengths and areas to improve.</div></div>
+    <div class="card"><div class="card-title">P-14 · Onboarding steps</div><div class="card-purpose teal">Step-by-step setup wizard: ID, services, avatar, availability. Ensures complete profile before going live.</div></div>
+    <div class="card"><div class="card-title">P-15 · Go online toggle</div><div class="card-purpose teal">Full-screen availability state screen. Clear visual: green = available, gray = offline. One primary action.</div></div>
+    <div class="card"><div class="card-title">P-16 · Promo & offers</div><div class="card-purpose teal">Platform promotions and tips to get more bookings. Supports Provider growth and platform retention.</div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ SITEMAP: SHARED ══ -->
+<div id="sitemap-shared" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Shared screens — sitemap</div><div class="topbar-meta">8 screens used by both roles</div></div>
+    <span class="badge badge-gray">Both roles</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="screen-grid">
+    <div class="card"><div class="card-title">SH-01 · Chat</div><div class="card-purpose">Direct messaging between Seeker and Provider. Available before, during, and after the service. Replaces phone calls and reduces misunderstandings.</div></div>
+    <div class="card"><div class="card-title">SH-02 · Profile</div><div class="card-purpose">Edit personal info, photo, bio. Both roles need a public-facing identity for trust purposes.</div></div>
+    <div class="card"><div class="card-title">SH-03 · Notifications</div><div class="card-purpose">All alerts in one place: booking updates, payment confirmations, new messages. Prevents missed events.</div></div>
+    <div class="card"><div class="card-title">SH-04 · Settings</div><div class="card-purpose">Language (Arabic/English), notification preferences, privacy, account security, theme. User control hub.</div></div>
+    <div class="card"><div class="card-title">SH-05 · Help / FAQ</div><div class="card-purpose">Common questions, contact support, guides. Reduces support load by enabling self-service.</div></div>
+    <div class="card"><div class="card-title">SH-06 · SOS screen</div><div class="card-purpose">Emergency button that immediately shares location with a pre-set emergency contact. One-tap, always accessible. Critical safety feature for in-home services.</div></div>
+    <div class="card"><div class="card-title">SH-07 · Reviews given</div><div class="card-purpose">History of reviews written by the user. Accountability and reflection on past interactions.</div></div>
+    <div class="card"><div class="card-title">SH-08 · Saved addresses</div><div class="card-purpose">Home, work, family addresses saved for quick booking. Reduces repeat data entry, especially for frequent users.</div></div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: SPLASH / ONBOARDING ══ -->
+<div id="wf-splash" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Splash & Sign up</div><div class="topbar-meta">Screens S-Onboard-01 to 03 · Click buttons to navigate</div></div>
+    <span class="badge badge-coral">Interactive prototype</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Splash -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">Splash screen</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" style="background:var(--purple-light);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:600px">
+          <div style="text-align:center;padding:40px 24px">
+            <div style="font-family:var(--font-display);font-size:42px;color:var(--purple);margin-bottom:8px">Aidly<span style="color:var(--coral)">.</span></div>
+            <div style="font-size:13px;color:var(--purple-dark);margin-bottom:40px">Relax, we've got you</div>
+            <div style="width:120px;height:120px;background:white;border-radius:50%;margin:0 auto 40px;display:flex;align-items:center;justify-content:center;font-size:48px">🤝</div>
+            <div style="font-size:12px;color:var(--purple);opacity:.6">Auto-advances in 2s...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">Sign up / Login</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="padding:20px 16px 10px">
+            <div style="font-family:var(--font-display);font-size:22px;color:var(--gray-900)">Welcome to Aidly.</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px">Enter your mobile number to continue</div>
+          </div>
+          <div class="wf-label">Mobile number</div>
+          <input class="wf-input" placeholder="+20 01X XXXX XXXX" type="tel">
+          <button class="wf-btn wf-btn-primary" onclick="showPage('wf-home')">Continue →</button>
+          <div style="text-align:center;font-size:11px;color:var(--gray-400);padding:8px">or sign in with</div>
+          <button class="wf-btn wf-btn-secondary">🔵 Continue with Facebook</button>
+          <button class="wf-btn wf-btn-secondary">🔴 Continue with Google</button>
+          <div style="padding:16px;text-align:center;font-size:11px;color:var(--gray-400)">By continuing you agree to our Terms & Privacy Policy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role select -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">Role selection</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="padding:20px 16px 10px">
+            <div style="font-family:var(--font-display);font-size:20px;color:var(--gray-900)">How can we help you?</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:4px">You can switch anytime from your profile</div>
+          </div>
+          <div onclick="showPage('wf-home')" style="margin:10px 16px;padding:20px;background:var(--purple-light);border:2px solid var(--purple);border-radius:12px;cursor:pointer">
+            <div style="font-size:24px;margin-bottom:8px">🙋</div>
+            <div style="font-size:14px;font-weight:500;color:var(--purple-dark)">I need help</div>
+            <div style="font-size:12px;color:var(--purple);margin-top:4px">Find trusted helpers nearby for daily tasks</div>
+          </div>
+          <div onclick="showPage('wf-pdash')" style="margin:10px 16px;padding:20px;background:var(--teal-light);border:2px solid var(--teal);border-radius:12px;cursor:pointer">
+            <div style="font-size:24px;margin-bottom:8px">💪</div>
+            <div style="font-size:14px;font-weight:500;color:#085041">I want to help & earn</div>
+            <div style="font-size:12px;color:var(--teal);margin-top:4px">Offer your skills and earn flexible income</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: HOME ══ -->
+<div id="wf-home" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Seeker Home</div><div class="topbar-meta">S-01 · Main landing screen</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="wf-container">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen scroll-content">
+        <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+        <div class="wf-hero">
+          <div>
+            <div class="wf-hero-text">Hi Sarah 👋</div>
+            <div class="wf-hero-sub">What do you need help with today?</div>
+          </div>
+        </div>
+        <div class="wf-section-pad"><div class="wf-section-title">Categories</div></div>
+        <div class="wf-grid-2">
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🧹</span>Cleaning</div>
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🍳</span>Cooking</div>
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🛒</span>Errands</div>
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">👵</span>Elder care</div>
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">👶</span>Childcare</div>
+          <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🔧</span>Maintenance</div>
+        </div>
+        <div class="wf-divider"></div>
+        <div class="wf-section-pad"><div class="wf-section-title">Quick book — recent providers</div></div>
+        <div class="wf-provider-row" onclick="showPage('wf-profile')">
+          <div class="wf-provider-avatar"></div>
+          <div class="wf-provider-info">
+            <div class="wf-provider-name">Nour Ezzat</div>
+            <div class="wf-provider-meta">🧹 Cleaning · ⭐ 4.9 · 0.8km</div>
+          </div>
+          <button class="wf-btn wf-btn-primary" style="width:auto;margin:0;padding:6px 12px;font-size:11px">Book</button>
+        </div>
+        <div class="wf-provider-row" onclick="showPage('wf-profile')">
+          <div class="wf-provider-avatar"></div>
+          <div class="wf-provider-info">
+            <div class="wf-provider-name">Eman Fawzy</div>
+            <div class="wf-provider-meta">🍳 Cooking · ⭐ 4.7 · 1.2km</div>
+          </div>
+          <button class="wf-btn wf-btn-primary" style="width:auto;margin:0;padding:6px 12px;font-size:11px">Book</button>
+        </div>
+        <div style="height:60px"></div>
+        <div class="wf-bottom-nav">
+          <button class="wf-bnav-item active"><div class="wf-bnav-icon active-icon"></div>Home</button>
+          <button class="wf-bnav-item" onclick="showPage('wf-search')"><div class="wf-bnav-icon"></div>Search</button>
+          <button class="wf-bnav-item"><div class="wf-bnav-icon"></div>Bookings</button>
+          <button class="wf-bnav-item" onclick="showPage('wf-chat')"><div class="wf-bnav-icon"></div>Chat</button>
+          <button class="wf-bnav-item"><div class="wf-bnav-icon"></div>Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: SEARCH ══ -->
+<div id="wf-search" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Search & Results</div><div class="topbar-meta">S-02 + S-03</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Search screen -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-02 · Search</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-home')">← Home</button><div class="wf-nav-title">Search</div><div></div></div>
+          <div style="padding:8px 16px"><input class="wf-input" style="display:block;width:100%;margin:0" placeholder="🔍  Search services..."></div>
+          <div class="wf-section-pad"><div class="wf-section-title">Filter by</div></div>
+          <div class="wf-chip-row">
+            <span class="wf-chip active">Nearby</span>
+            <span class="wf-chip">Top rated</span>
+            <span class="wf-chip">Available today</span>
+            <span class="wf-chip">Under 100 EGP</span>
+          </div>
+          <div class="wf-section-pad" style="margin-top:8px"><div class="wf-section-title">Categories</div></div>
+          <div class="wf-grid-2">
+            <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🧹</span>Cleaning</div>
+            <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🍳</span>Cooking</div>
+            <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🛒</span>Errands</div>
+            <div class="wf-cat-box" onclick="showPage('wf-search')"><span class="wf-cat-icon">🔧</span>Maintenance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-03 · Search results</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-search')">← Search</button><div class="wf-nav-title">Cleaning</div><div></div></div>
+          <div style="padding:6px 16px;font-size:11px;color:var(--gray-400)">12 providers nearby</div>
+          <div class="wf-provider-row" onclick="showPage('wf-profile')">
+            <div class="wf-provider-avatar"></div>
+            <div class="wf-provider-info">
+              <div class="wf-card-row"><div class="wf-provider-name">Nour Ezzat</div><span class="wf-badge badge-teal">Available</span></div>
+              <div class="wf-stars">⭐⭐⭐⭐⭐</div>
+              <div class="wf-provider-meta">0.8km · 80 EGP/hr</div>
+            </div>
+          </div>
+          <div class="wf-provider-row" onclick="showPage('wf-profile')">
+            <div class="wf-provider-avatar"></div>
+            <div class="wf-provider-info">
+              <div class="wf-card-row"><div class="wf-provider-name">Yosr Waleed</div><span class="wf-badge badge-purple">Top rated</span></div>
+              <div class="wf-stars">⭐⭐⭐⭐⭐</div>
+              <div class="wf-provider-meta">1.4km · 90 EGP/hr</div>
+            </div>
+          </div>
+          <div class="wf-provider-row" onclick="showPage('wf-profile')">
+            <div class="wf-provider-avatar"></div>
+            <div class="wf-provider-info">
+              <div class="wf-provider-name">Samy Ahmed</div>
+              <div class="wf-stars">⭐⭐⭐⭐</div>
+              <div class="wf-provider-meta">2.1km · 70 EGP/hr</div>
+            </div>
+          </div>
+          <div class="wf-provider-row" onclick="showPage('wf-profile')">
+            <div class="wf-provider-avatar"></div>
+            <div class="wf-provider-info">
+              <div class="wf-provider-name">Amira Hassan</div>
+              <div class="wf-stars">⭐⭐⭐⭐</div>
+              <div class="wf-provider-meta">2.8km · 65 EGP/hr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: PROVIDER PROFILE ══ -->
+<div id="wf-profile" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Provider Profile</div><div class="topbar-meta">S-04 · Trust-building screen</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="wf-container">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen scroll-content">
+        <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+        <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-search')">← Results</button><div class="wf-nav-title">Profile</div><div></div></div>
+        <div style="text-align:center;padding:16px">
+          <div style="width:72px;height:72px;border-radius:50%;background:var(--gray-200);margin:0 auto 8px;border:3px solid var(--purple-light)"></div>
+          <div style="font-size:16px;font-weight:500">Nour Ezzat</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-top:2px">Cleaning & Home Care</div>
+          <div style="margin-top:6px"><span class="wf-badge badge-purple">✓ ID Verified</span> <span class="wf-badge badge-teal">★ Top Rated</span></div>
+          <div class="wf-stars" style="justify-content:center;margin-top:8px">⭐⭐⭐⭐⭐ <span style="font-size:12px;color:var(--gray-400)">(47 reviews)</span></div>
+        </div>
+        <div class="wf-divider"></div>
+        <div class="wf-section-pad"><div class="wf-section-title">Services & pricing</div></div>
+        <div class="wf-card">
+          <div class="wf-card-row"><div class="wf-card-title">🧹 Full apartment cleaning</div><div class="wf-price">80 EGP/hr</div></div>
+          <div class="wf-card-sub">2–4 hours depending on size</div>
+        </div>
+        <div class="wf-card">
+          <div class="wf-card-row"><div class="wf-card-title">👔 Laundry & ironing</div><div class="wf-price">60 EGP/hr</div></div>
+        </div>
+        <div class="wf-divider"></div>
+        <div class="wf-section-pad"><div class="wf-section-title">Recent reviews</div></div>
+        <div style="padding:0 16px 8px">
+          <div style="font-size:12px;padding:8px;background:var(--gray-50);border-radius:8px;margin-bottom:6px">
+            <div style="font-weight:500;font-size:11px">Dr. Sarah — ⭐⭐⭐⭐⭐</div>
+            <div style="color:var(--gray-400);margin-top:2px">"Very professional and thorough. Will book again!"</div>
+          </div>
+        </div>
+        <div style="height:70px"></div>
+        <div style="position:sticky;bottom:0;background:white;padding:10px 16px;border-top:1px solid var(--gray-100)">
+          <button class="wf-btn wf-btn-primary" style="margin:0;width:100%" onclick="showPage('wf-book')">Book Nour — 80 EGP/hr →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: BOOK & PAYMENT ══ -->
+<div id="wf-book" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Book & Payment</div><div class="topbar-meta">S-05 · S-06 · S-07 · S-08</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Book -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-05 · Book service</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-profile')">← Profile</button><div class="wf-nav-title">Book service</div><div></div></div>
+          <div class="wf-label">Service</div>
+          <div class="wf-card" style="margin:6px 16px"><div class="wf-card-title">🧹 Full apartment cleaning</div><div class="wf-card-sub">with Nour Ezzat</div></div>
+          <div class="wf-label">Date</div>
+          <input class="wf-input" type="date">
+          <div class="wf-label">Time</div>
+          <input class="wf-input" type="time" value="10:00">
+          <div class="wf-label">Duration</div>
+          <div class="wf-chip-row"><span class="wf-chip active">2 hrs</span><span class="wf-chip">3 hrs</span><span class="wf-chip">4 hrs</span></div>
+          <div class="wf-label">Address</div>
+          <input class="wf-input" placeholder="5 Nile St, New Cairo">
+          <div class="wf-label">Notes for provider</div>
+          <input class="wf-input" placeholder="Please bring cleaning supplies...">
+          <button class="wf-btn wf-btn-primary" onclick="showPage('wf-track')">Review order →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-07 · Payment</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-book')">← Book</button><div class="wf-nav-title">Payment</div><div></div></div>
+          <div class="wf-card" style="margin:10px 16px">
+            <div class="wf-card-title">Order summary</div>
+            <div style="margin-top:8px;font-size:12px;color:var(--gray-400)">
+              <div style="display:flex;justify-content:space-between;padding:3px 0">Cleaning (2 hrs) <span style="color:var(--gray-900)">160 EGP</span></div>
+              <div style="display:flex;justify-content:space-between;padding:3px 0">Platform fee <span style="color:var(--gray-900)">16 EGP</span></div>
+              <div class="wf-divider"></div>
+              <div style="display:flex;justify-content:space-between;padding:3px 0;font-weight:500;color:var(--gray-900);font-size:13px">Total <span>176 EGP</span></div>
+            </div>
+          </div>
+          <div class="wf-section-pad"><div class="wf-section-title">Payment method</div></div>
+          <div class="wf-card" style="margin:6px 16px;border-color:var(--purple)"><div class="wf-card-title">💳 Visa ending in 4242</div></div>
+          <div class="wf-card" style="margin:6px 16px"><div class="wf-card-title">📱 Aidly Wallet (50 EGP)</div></div>
+          <div class="wf-card" style="margin:6px 16px"><div class="wf-card-title">💵 Cash on delivery</div></div>
+          <div style="padding:8px 16px;font-size:11px;color:var(--gray-400);text-align:center">Payment held in escrow until service is confirmed complete.</div>
+          <button class="wf-btn wf-btn-primary" onclick="showPage('wf-track')">Confirm & pay 176 EGP →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: LIVE TRACKING ══ -->
+<div id="wf-track" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Live Tracking</div><div class="topbar-meta">S-08 Confirmed · S-09 Track · S-10 Active</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Confirmed -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-08 · Booking confirmed</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" style="min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+          <div style="font-size:48px;margin-bottom:16px">✅</div>
+          <div style="font-family:var(--font-display);font-size:20px;color:var(--gray-900);text-align:center">Booking confirmed!</div>
+          <div style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:6px">Nour Ezzat is on her way</div>
+          <div style="background:var(--purple-light);border-radius:12px;padding:14px 20px;margin:20px 0;text-align:center;width:100%">
+            <div style="font-size:11px;color:var(--purple)">Estimated arrival</div>
+            <div style="font-size:28px;font-weight:500;color:var(--purple-dark)">18 min</div>
+          </div>
+          <button class="wf-btn wf-btn-outline" style="width:100%;margin:6px 0" onclick="showPage('wf-chat')">💬 Message Nour</button>
+          <button class="wf-btn wf-btn-primary" style="width:100%;margin:6px 0" onclick="showPage('wf-track')">Track on map →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live track -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-09 · Live tracking</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-map-placeholder">
+            <div style="text-align:center">
+              <div class="wf-map-pin"></div>
+              <div style="margin-top:16px;font-size:11px">Live map — Nour is moving toward you</div>
+            </div>
+          </div>
+          <div class="wf-card" style="margin:8px 16px">
+            <div class="wf-card-row">
+              <div>
+                <div class="wf-provider-name">Nour Ezzat</div>
+                <div class="wf-card-sub">🕐 Arriving in ~14 min</div>
+              </div>
+              <button class="wf-btn wf-btn-outline" style="width:auto;margin:0;padding:6px 12px;font-size:11px" onclick="showPage('wf-chat')">Chat</button>
+            </div>
+          </div>
+          <div class="wf-progress-bar" style="margin:4px 16px"><div class="wf-progress-fill" style="width:40%"></div></div>
+          <div style="text-align:center;font-size:11px;color:var(--gray-400);padding:4px 0">Provider is 40% of the way there</div>
+          <button class="wf-sos-btn">🆘 SOS — Emergency</button>
+          <button class="wf-btn wf-btn-secondary" onclick="showPage('wf-done')">Service completed →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: DONE & REVIEW ══ -->
+<div id="wf-done" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Done & Review</div><div class="topbar-meta">S-11 Done · S-12 Review</div></div>
+    <span class="badge badge-purple">Seeker</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">S-11 · Service done</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div style="text-align:center;padding:24px 20px 10px">
+            <div style="font-size:40px;margin-bottom:10px">🎉</div>
+            <div style="font-family:var(--font-display);font-size:18px">Service complete!</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:6px">Nour Ezzat finished at 12:34 PM — 2 hrs 5 min</div>
+          </div>
+          <div class="wf-card" style="margin:8px 16px;background:var(--teal-light)">
+            <div style="font-size:12px;color:#085041">Payment of 176 EGP released to Nour. Thank you for using Aidly!</div>
+          </div>
+          <div class="wf-section-pad"><div class="wf-section-title">Rate your experience</div></div>
+          <div style="text-align:center;padding:8px">
+            <div class="wf-rating-stars" style="justify-content:center">⭐⭐⭐⭐⭐</div>
+            <div style="font-size:12px;color:var(--gray-400);margin-top:6px">Tap to rate Nour</div>
+          </div>
+          <div class="wf-label">Leave a comment (optional)</div>
+          <input class="wf-input" placeholder="How was your experience with Nour?">
+          <button class="wf-btn wf-btn-primary" onclick="showPage('wf-home')">Submit review & go home →</button>
+          <button class="wf-btn wf-btn-secondary" onclick="showPage('wf-home')">Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: PROVIDER DASHBOARD ══ -->
+<div id="wf-pdash" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Provider Dashboard</div><div class="topbar-meta">P-01 · P-15 Go Online</div></div>
+    <span class="badge badge-teal">Provider</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">P-01 · Dashboard</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><div class="wf-nav-title">My Dashboard</div><div class="wf-avatar"></div></div>
+          <div class="wf-toggle-row">
+            <div>
+              <div style="font-size:13px;font-weight:500">Go online</div>
+              <div style="font-size:11px;color:var(--gray-400)">Currently: Available</div>
+            </div>
+            <div class="wf-toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="wf-stat-row">
+            <div class="wf-stat-box"><div class="wf-stat-val" style="color:var(--teal)">320 EGP</div><div class="wf-stat-label">Today's earnings</div></div>
+            <div class="wf-stat-box"><div class="wf-stat-val">4</div><div class="wf-stat-label">Jobs today</div></div>
+            <div class="wf-stat-box"><div class="wf-stat-val">⭐ 4.9</div><div class="wf-stat-label">My rating</div></div>
+            <div class="wf-stat-box"><div class="wf-stat-val" style="color:var(--teal)">2,100</div><div class="wf-stat-label">This week</div></div>
+          </div>
+          <div class="wf-section-pad"><div class="wf-section-title">Active order</div></div>
+          <div class="wf-card" onclick="showPage('wf-porder')" style="border-color:var(--teal)">
+            <div class="wf-card-title">🍳 Lunch preparation</div>
+            <div class="wf-card-sub">Sarah Ezzat · New Cairo · 160 EGP</div>
+            <button class="wf-btn wf-btn-teal" style="width:100%;margin:8px 0 0" onclick="showPage('wf-porder')">View order →</button>
+          </div>
+          <div style="height:60px"></div>
+          <div class="wf-bottom-nav">
+            <button class="wf-bnav-item active"><div class="wf-bnav-icon active-icon"></div>Home</button>
+            <button class="wf-bnav-item" onclick="showPage('wf-porder')"><div class="wf-bnav-icon"></div>Orders</button>
+            <button class="wf-bnav-item" onclick="showPage('wf-pearnings')"><div class="wf-bnav-icon"></div>Earnings</button>
+            <button class="wf-bnav-item" onclick="showPage('wf-chat')"><div class="wf-bnav-icon"></div>Chat</button>
+            <button class="wf-bnav-item"><div class="wf-bnav-icon"></div>Profile</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: PROVIDER ORDER ══ -->
+<div id="wf-porder" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Order Alert & Detail</div><div class="topbar-meta">P-02 Alert · P-03 Detail</div></div>
+    <span class="badge badge-teal">Provider</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Alert -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">P-02 · New order alert</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" style="min-height:600px;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center">
+          <div style="background:white;border-radius:16px;margin:20px;padding:20px;width:calc(100% - 40px)">
+            <div style="text-align:center;margin-bottom:12px">
+              <div style="font-size:11px;color:var(--gray-400)">New order nearby!</div>
+              <div style="font-family:var(--font-display);font-size:18px;margin-top:4px">Lunch preparation</div>
+            </div>
+            <div style="font-size:12px;color:var(--gray-400);margin-bottom:12px">
+              <div style="padding:3px 0">📍 Distance: 0.9 km</div>
+              <div style="padding:3px 0">💰 Earning: 160 EGP</div>
+              <div style="padding:3px 0">⏱ Duration: ~2 hours</div>
+            </div>
+            <div style="background:var(--gray-100);border-radius:8px;height:6px;margin-bottom:8px">
+              <div style="width:70%;height:100%;background:var(--coral);border-radius:8px"></div>
+            </div>
+            <div style="font-size:11px;color:var(--gray-400);text-align:center;margin-bottom:12px">42 seconds to accept</div>
+            <div style="display:flex;gap:8px">
+              <button style="flex:1;padding:12px;background:var(--gray-100);border:none;border-radius:8px;cursor:pointer;font-size:13px" onclick="showPage('wf-pdash')">Decline</button>
+              <button style="flex:2;padding:12px;background:var(--teal);color:white;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500" onclick="showPage('wf-pnav')">Accept →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">P-03 · Order detail</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><button class="wf-back" onclick="showPage('wf-pdash')">← Dashboard</button><div class="wf-nav-title">Order detail</div><div></div></div>
+          <div class="wf-card" style="margin:10px 16px;background:var(--teal-light);border-color:var(--teal)">
+            <div class="wf-card-title">🍳 Lunch preparation</div>
+            <div class="wf-card-sub">Today · 12:00 PM · ~2 hours</div>
+            <div style="margin-top:6px;font-size:13px;font-weight:500;color:var(--teal)">Your earning: 160 EGP</div>
+          </div>
+          <div class="wf-section-pad"><div class="wf-section-title">Seeker info</div></div>
+          <div class="wf-provider-row" onclick="showPage('wf-chat')">
+            <div class="wf-provider-avatar"></div>
+            <div class="wf-provider-info">
+              <div class="wf-provider-name">Dr. Sarah Ezzat</div>
+              <div class="wf-provider-meta">⭐ 4.8 as a Seeker</div>
+            </div>
+            <button class="wf-btn wf-btn-outline" style="width:auto;margin:0;padding:6px 12px;font-size:11px" onclick="showPage('wf-chat')">Chat</button>
+          </div>
+          <div class="wf-section-pad"><div class="wf-section-title">Address</div></div>
+          <div class="wf-map-placeholder" style="height:100px"><span>5 Nile St, New Cairo — 0.9 km away</span></div>
+          <div class="wf-section-pad"><div class="wf-section-title">Notes from seeker</div></div>
+          <div style="padding:6px 16px;font-size:12px;color:var(--gray-400);background:var(--gray-50);margin:4px 16px;border-radius:8px">"Please prepare chicken and rice for a family of 4. Ingredients are in the kitchen."</div>
+          <button class="wf-btn wf-btn-teal" onclick="showPage('wf-pnav')">Navigate to Sarah →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: PROVIDER NAVIGATE ══ -->
+<div id="wf-pnav" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Navigate & Deliver</div><div class="topbar-meta">P-04 Navigate · P-05 Started · P-06 Complete</div></div>
+    <span class="badge badge-teal">Provider</span>
+  </div>
+  <div style="padding:24px 28px;display:flex;gap:24px;flex-wrap:wrap">
+
+    <!-- Navigate -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">P-04 · Navigate to job</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><div class="wf-nav-title">On the way</div><div></div></div>
+          <div class="wf-map-placeholder" style="height:280px;margin:0">
+            <div style="text-align:center"><div class="wf-map-pin"></div><div style="margin-top:20px;font-size:12px">Navigating to Sarah's address</div></div>
+          </div>
+          <div class="wf-card" style="margin:8px 16px">
+            <div class="wf-card-row">
+              <div><div class="wf-card-title">5 Nile St, New Cairo</div><div class="wf-card-sub">ETA: 8 minutes away</div></div>
+              <button class="wf-btn wf-btn-teal" style="width:auto;margin:0;padding:6px 12px;font-size:11px">Maps</button>
+            </div>
+          </div>
+          <button class="wf-btn wf-btn-teal" onclick="this.textContent = '✓ Arrival confirmed! Tap to start job'">I\'ve arrived — confirm</button>
+          <button class="wf-btn wf-btn-primary" onclick="showPage('wf-pearnings')">Start job →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete -->
+    <div class="wf-container">
+      <div style="font-size:11px;color:var(--gray-400);margin-bottom:8px;text-align:center">P-06 · Complete job</div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen scroll-content">
+          <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+          <div class="wf-nav"><div class="wf-nav-title">Job in progress</div><div></div></div>
+          <div style="text-align:center;padding:20px">
+            <div style="font-size:11px;color:var(--gray-400)">Time elapsed</div>
+            <div style="font-size:40px;font-weight:500;color:var(--gray-900);font-family:var(--font-display)">1:42:08</div>
+            <div style="font-size:13px;color:var(--teal);margin-top:4px">Earning: 137 EGP so far</div>
+          </div>
+          <div class="wf-card" style="margin:8px 16px;background:var(--teal-light)">
+            <div class="wf-card-title">Lunch preparation</div>
+            <div class="wf-card-sub">for Dr. Sarah Ezzat</div>
+          </div>
+          <button class="wf-btn wf-btn-outline" onclick="showPage('wf-chat')">💬 Message Sarah</button>
+          <div style="padding:8px 16px;font-size:11px;color:var(--gray-400);text-align:center">Upload optional photo proof of completion</div>
+          <button class="wf-btn wf-btn-secondary">📷 Add photo (optional)</button>
+          <button class="wf-btn wf-btn-teal" onclick="showPage('wf-pearnings')">Mark job as done →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WF: PROVIDER EARNINGS ══ -->
+<div id="wf-pearnings" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Earnings & Wallet</div><div class="topbar-meta">P-07 Earnings · P-08 Withdraw</div></div>
+    <span class="badge badge-teal">Provider</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="wf-container">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen scroll-content">
+        <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+        <div class="wf-nav"><div class="wf-nav-title">My Earnings</div><div></div></div>
+        <div style="padding:8px 16px">
+          <div class="wf-wallet-box">
+            <div class="wf-wallet-label">Total balance</div>
+            <div class="wf-wallet-amount">2,840 EGP</div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button style="flex:1;padding:7px;background:rgba(255,255,255,.2);border:none;border-radius:8px;color:white;font-size:12px;cursor:pointer" onclick="showPage('wf-pearnings')">Withdraw</button>
+              <button style="flex:1;padding:7px;background:rgba(255,255,255,.2);border:none;border-radius:8px;color:white;font-size:12px;cursor:pointer">History</button>
+            </div>
+          </div>
+        </div>
+        <div class="wf-stat-row">
+          <div class="wf-stat-box"><div class="wf-stat-val" style="color:var(--teal)">320</div><div class="wf-stat-label">Today (EGP)</div></div>
+          <div class="wf-stat-box"><div class="wf-stat-val" style="color:var(--teal)">2,100</div><div class="wf-stat-label">This week</div></div>
+        </div>
+        <div class="wf-section-pad"><div class="wf-section-title">Recent jobs</div></div>
+        <div class="wf-card" style="margin:6px 16px">
+          <div class="wf-card-row"><div class="wf-card-title">🍳 Lunch preparation</div><div class="wf-price">+160 EGP</div></div>
+          <div class="wf-card-sub">Dr. Sarah · Today 12:00 PM · ⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="wf-card" style="margin:6px 16px">
+          <div class="wf-card-row"><div class="wf-card-title">🧹 Apartment cleaning</div><div class="wf-price">+160 EGP</div></div>
+          <div class="wf-card-sub">Mona A. · Yesterday · ⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="wf-section-pad"><div class="wf-section-title">Withdraw to</div></div>
+        <div class="wf-card" style="margin:6px 16px;border-color:var(--teal)"><div class="wf-card-title">📱 InstaPay — 01XXXXXXXX</div></div>
+        <div class="wf-card" style="margin:6px 16px"><div class="wf-card-title">🏦 Bank account</div></div>
+        <button class="wf-btn wf-btn-teal" onclick="showPage('wf-pdash')">Withdraw 2,840 EGP →</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: CHAT ══ -->
+<div id="wf-chat" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — Chat</div><div class="topbar-meta">SH-01 · Shared screen</div></div>
+    <span class="badge badge-gray">Shared</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="wf-container">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" style="min-height:600px;display:flex;flex-direction:column">
+        <div class="wf-status-bar"><span>9:41</span><span>●●●</span></div>
+        <div class="wf-nav">
+          <button class="wf-back" onclick="showPage('wf-track')">←</button>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="wf-provider-avatar" style="width:28px;height:28px"></div>
+            <div><div class="wf-nav-title" style="font-size:13px">Nour Ezzat</div><div style="font-size:10px;color:var(--teal)">● Online</div></div>
+          </div>
+          <div></div>
+        </div>
+        <div style="flex:1;padding:10px 0;overflow:auto">
+          <div class="wf-chat-bubble wf-bubble-in">Hi! I'm on my way, should arrive in about 15 minutes 😊</div>
+          <div class="wf-chat-bubble wf-bubble-out">Great! The cleaning supplies are under the sink.</div>
+          <div class="wf-chat-bubble wf-bubble-in">Perfect, thank you! See you soon.</div>
+          <div style="text-align:center;font-size:10px;color:var(--gray-400);padding:8px">Today, 9:41 AM</div>
+        </div>
+        <div style="border-top:1px solid var(--gray-100);padding:8px 16px;display:flex;gap:8px;align-items:center">
+          <input class="wf-input" placeholder="Type a message..." style="flex:1;margin:0;display:block">
+          <button style="background:var(--purple);color:white;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-size:12px">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ══ WF: SOS ══ -->
+<div id="wf-sos" class="page">
+  <div class="topbar">
+    <div><div class="topbar-title">Wireframe — SOS Emergency</div><div class="topbar-meta">SH-06 · Safety screen</div></div>
+    <span class="badge badge-gray">Shared</span>
+  </div>
+  <div style="padding:24px 28px">
+  <div class="wf-container">
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" style="min-height:600px;background:#fff0f0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">
+        <div style="font-size:48px;margin-bottom:16px">🆘</div>
+        <div style="font-family:var(--font-display);font-size:20px;color:#A32D2D;text-align:center">Emergency SOS</div>
+        <div style="font-size:12px;color:#791F1F;text-align:center;margin:8px 0 24px;line-height:1.6">Pressing the button will immediately share your current location with your emergency contact.</div>
+        <button style="width:140px;height:140px;border-radius:50%;background:#E24B4A;border:6px solid #A32D2D;color:white;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 0 0 12px rgba(226,75,74,.2)" onclick="alert('SOS sent! Your location has been shared with your emergency contact.')">HOLD FOR SOS</button>
+        <div style="margin-top:24px;font-size:12px;color:#791F1F;text-align:center">Emergency contact: Mama — 01XXXXXXXX</div>
+        <button style="margin-top:16px;background:none;border:1px solid #E24B4A;color:#A32D2D;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:12px" onclick="showPage('wf-track')">Cancel — go back</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById(id);
+  if (page) {
+    page.classList.add('active');
+    page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('.main').scrollTop = 0;
+  }
+  // Highlight sidebar
+  document.querySelectorAll('.nav-item').forEach(btn => {
+    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(id)) {
+      btn.classList.add('active');
+    }
+  });
+}
+
+function setProtoFlow(flow, index) { /* reserved for future prototype navigation */ }
+</script>
+</body>
+</html>
